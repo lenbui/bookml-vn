@@ -6,6 +6,7 @@
 <meta property="og:title" content="LỰA CHỌN ĐẶC TRƯNG VÀ BIỂU DIỄN DỮ LIỆU">
 <meta property="og:site_name" content="Nhập môn học máy">
 <title>LỰA CHỌN ĐẶC TRƯNG VÀ BIỂU DIỄN DỮ LIỆU · Nhập môn học máy</title>
+<meta name="author" content="Bùi Tiến Lên">
 <link rel="stylesheet" href="site_libs/katex/katex.min.css">
 <link rel="stylesheet" href="site_libs/site.css">
 
@@ -345,7 +346,7 @@ trong đó <span class="katex"><span class="katex-html" aria-hidden="true"><span
 </div>
 
 
-<h2 id="tai-lieu-tham-khao"><span class="no">8.8</span>Tài liệu tham khảo</h2>
+<h2 id="tai-lieu-tham-khao">Tài liệu tham khảo</h2>
 <ol>
 <li>Guyon, I., &amp; Elisseeff, A. (2003). <em>An Introduction to Variable and Feature Selection</em>. Journal of Machine Learning Research (JMLR), 3, 1157–1182.</li>
 <li>Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009). <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em> (2nd ed.). Springer.</li>
@@ -355,9 +356,9 @@ trong đó <span class="katex"><span class="katex-html" aria-hidden="true"><span
 </article>
 <div class="pager"><a class="prev" href="lect07-ensemble-ml-vn.html">← MÔ HÌNH HỌC KẾT HỢP (ENSEMBLE MODEL)</a><a class="next" href="lect07-gmm-ml-vn.html">MÔ HÌNH HỖN HỢP (MIXTURE MODELS) →</a></div>
 </main>
-<script>document.querySelectorAll('pre[data-copy]').forEach(function (p) { var b = document.createElement('button'); var slide = p.classList.contains('dm-code'); b.className = slide ? 'dm-copy' : 'copy'; b.type = 'button'; b.title = 'Chép mã'; b.textContent = 'Chép'; b.onclick = function () { var c = p.querySelector('code').cloneNode(true); c.querySelectorAll('.ln, .dm-ln').forEach(function (x) { x.remove(); }); var t = c.textContent.replace(/^ $/gm, ''), ok = function () { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = 'Chép'; }, 1400); }, old = function () { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} x.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old(); }; (slide ? p : p.parentNode).appendChild(b); });</script>
+<script>var W = /^vi/i.test(document.documentElement.lang) ? ['Chép', 'Chép mã', 'Đã chép'] : ['Copy', 'Copy the code', 'Copied']; document.querySelectorAll('pre[data-copy]').forEach(function (p) { var b = document.createElement('button'); var slide = p.classList.contains('dm-code'); b.className = slide ? 'dm-copy' : 'copy'; b.type = 'button'; b.title = W[1]; b.textContent = W[0]; b.onclick = function () { var c = p.querySelector('code').cloneNode(true); c.querySelectorAll('.ln, .dm-ln').forEach(function (x) { x.remove(); }); var t = c.textContent.replace(/^ $/gm, ''), ok = function () { b.textContent = W[2]; setTimeout(function () { b.textContent = W[0]; }, 1400); }, old = function () { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} x.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old(); }; (slide ? p : p.parentNode).appendChild(b); });</script>
 
-<aside class="toc fold"><div class="toc-h">Trong bài</div><ul><li><a class="l2" href="#dong-luc">8.1 Động lực</a></li><li><a class="l2" href="#phuong-phap-loc-filters">8.2 Phương pháp lọc (Filters)</a></li><li><a class="l2" href="#phuong-phap-bao-boc-wrappers">8.3 Phương pháp bao bọc (Wrappers)</a></li><li><a class="l2" href="#gan-trong-so-dac-trung-feature-weighting">8.4 Gán trọng số đặc trưng (Feature Weighting)</a></li><li><a class="l2" href="#phan-tich-thanh-phan-chinh-principal-component-analysis-pca">8.5 Phân tích thành phần chính (Principal Component Analysis — PCA)</a></li><li><a class="l2" href="#phan-tich-biet-thuc-tuyen-tinh-linear-discriminant-analysis-lda">8.6 Phân tích biệt thức tuyến tính (Linear Discriminant Analysis — LDA)</a></li><li><a class="l2" href="#cap-nhat-hien-dai-danh-gia-tam-quan-trong-dac-trung-va-bieu-dien-du-lieu">8.7 Cập nhật hiện đại: Đánh giá tầm quan trọng đặc trưng và Biểu diễn dữ liệu</a></li><li><a class="l2" href="#tai-lieu-tham-khao">8.8 Tài liệu tham khảo</a></li></ul></aside>
+<aside class="toc fold"><div class="toc-h">Trong bài</div><ul><li><a class="l2" href="#dong-luc">8.1 Động lực</a></li><li><a class="l2" href="#phuong-phap-loc-filters">8.2 Phương pháp lọc (Filters)</a></li><li><a class="l2" href="#phuong-phap-bao-boc-wrappers">8.3 Phương pháp bao bọc (Wrappers)</a></li><li><a class="l2" href="#gan-trong-so-dac-trung-feature-weighting">8.4 Gán trọng số đặc trưng (Feature Weighting)</a></li><li><a class="l2" href="#phan-tich-thanh-phan-chinh-principal-component-analysis-pca">8.5 Phân tích thành phần chính (Principal Component Analysis — PCA)</a></li><li><a class="l2" href="#phan-tich-biet-thuc-tuyen-tinh-linear-discriminant-analysis-lda">8.6 Phân tích biệt thức tuyến tính (Linear Discriminant Analysis — LDA)</a></li><li><a class="l2" href="#cap-nhat-hien-dai-danh-gia-tam-quan-trong-dac-trung-va-bieu-dien-du-lieu">8.7 Cập nhật hiện đại: Đánh giá tầm quan trọng đặc trưng và Biểu diễn dữ liệu</a></li><li><a class="l2" href="#tai-lieu-tham-khao">Tài liệu tham khảo</a></li></ul></aside>
 <script>(function () {
   var box = document.querySelector('.toc.fold'), links = [].slice.call(box.querySelectorAll('a')), cur = null, wait = false;
   var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });

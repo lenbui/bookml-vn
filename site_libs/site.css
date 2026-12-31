@@ -66,6 +66,7 @@ article { max-width: 860px; margin: 0 auto; }
 .lesson-h { margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .lesson-h h1 { margin: 0; font-size: 2em; line-height: 1.2; }
 .lesson-h .sub { margin: 6px 0 0; color: var(--muted); }
+.lesson-h .by { margin: 6px 0 0; font-size: .92em; color: var(--muted); }
 h2 { margin: 2.2em 0 .6em; font-size: 1.55em; line-height: 1.25; padding-bottom: .2em; border-bottom: 2px solid var(--rule); }
 h3 { margin: 1.8em 0 .5em; font-size: 1.22em; line-height: 1.3; }
 h4 { margin: 1.4em 0 .4em; font-size: 1.05em; }
@@ -102,6 +103,11 @@ figure:not(.slide, .cover-img, .video, .live-fig) img:not(.slide *) { box-sizing
 figure.video iframe, figure.video video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; margin: 0 auto; border: 0; border-radius: 10px; background: #000; }
 figure.video .tall { width: min(100%, 340px); }
 @media print { figure.video iframe, figure.video video { display: none; } figure.video a::after { content: ": " attr(href); overflow-wrap: anywhere; } }
+/* ```mermaid blocks (mermaid-view.js); their text until drawn, or without scripts */
+.mmd { overflow-x: auto; }
+.mmd svg { display: block; margin: 0 auto; }
+.mmd pre { text-align: left; }
+@media print { .mmd { overflow: visible; } .mmd svg { min-width: 0 !important; } .mermaid-fig { break-inside: avoid; } }
 figcaption { margin-top: 6px; font-size: .9em; color: var(--muted); }
 /* 2px: KaTeX lets its columns stick out that much on the right, where the equation number stands */
 .math-display { display: block; overflow-x: auto; overflow-y: hidden; margin: .8em 0; padding-right: 2px; }
@@ -296,6 +302,7 @@ main:has(> .pen-ink) { position: relative; }
 [data-theme="present"] :is(th, td):not(.slide *) { padding: 10px 20px; border-width: 0 0 1px; }
 [data-theme="present"] tr:last-child > td:not(.slide *) { border-bottom: 0; }
 [data-theme="present"] th:not(.slide *) { font-size: .8em; text-transform: uppercase; letter-spacing: .05em; }
+[data-theme="present"] .katex:not(.slide *) { font-size: 1.08em; } /* KaTeX's own 1.21em stands out from text this large */
 [data-theme="present"] th :is(.katex, code) { text-transform: none; letter-spacing: 0; font-size: 1.25em; } /* w is not W */
 [data-theme="present"] .callout { padding: 14px 18px; border-radius: 10px; box-shadow: var(--card-sh); }
 /* the boxes of a Pandoc / Quarto lecture: ::: {.theorem} */

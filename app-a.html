@@ -6,6 +6,7 @@
 <meta property="og:title" content="Toán học">
 <meta property="og:site_name" content="Nhập môn học máy">
 <title>Toán học · Nhập môn học máy</title>
+<meta name="author" content="Bùi Tiến Lên">
 <link rel="stylesheet" href="site_libs/katex/katex.min.css">
 <link rel="stylesheet" href="site_libs/site.css">
 
@@ -85,7 +86,7 @@
 </article>
 <div class="pager"><a class="prev" href="lect10-rl-vn.html">← HỌC TĂNG CƯỜNG (REINFORCEMENT LEARNING)</a><a class="next" href="cg-1.html">Đồ Thị Tính Toán →</a></div>
 </main>
-<script>document.querySelectorAll('pre[data-copy]').forEach(function (p) { var b = document.createElement('button'); var slide = p.classList.contains('dm-code'); b.className = slide ? 'dm-copy' : 'copy'; b.type = 'button'; b.title = 'Chép mã'; b.textContent = 'Chép'; b.onclick = function () { var c = p.querySelector('code').cloneNode(true); c.querySelectorAll('.ln, .dm-ln').forEach(function (x) { x.remove(); }); var t = c.textContent.replace(/^ $/gm, ''), ok = function () { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = 'Chép'; }, 1400); }, old = function () { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} x.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old(); }; (slide ? p : p.parentNode).appendChild(b); });</script>
+<script>var W = /^vi/i.test(document.documentElement.lang) ? ['Chép', 'Chép mã', 'Đã chép'] : ['Copy', 'Copy the code', 'Copied']; document.querySelectorAll('pre[data-copy]').forEach(function (p) { var b = document.createElement('button'); var slide = p.classList.contains('dm-code'); b.className = slide ? 'dm-copy' : 'copy'; b.type = 'button'; b.title = W[1]; b.textContent = W[0]; b.onclick = function () { var c = p.querySelector('code').cloneNode(true); c.querySelectorAll('.ln, .dm-ln').forEach(function (x) { x.remove(); }); var t = c.textContent.replace(/^ $/gm, ''), ok = function () { b.textContent = W[2]; setTimeout(function () { b.textContent = W[0]; }, 1400); }, old = function () { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} x.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old(); }; (slide ? p : p.parentNode).appendChild(b); });</script>
 
 <aside class="toc fold"><div class="toc-h">Trong bài</div><ul><li><a class="l2" href="#ky-hieu">A.1 Ký hiệu</a></li><li><a class="l2" href="#toan-tu">A.2 Toán tử</a></li><li><a class="l2" href="#xac-suat">A.3 Xác suất</a></li></ul></aside>
 <script>(function () {

@@ -2,6 +2,8 @@
 
 # Nhập môn học máy
 
+Bùi Tiến Lên · 01/01/2027
+
 - 1\. GIỚI THIỆU VỀ HỌC MÁY
 - 2\. BÀI TOÁN HỌC MÁY
 
