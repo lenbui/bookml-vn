@@ -1,0 +1,6 @@
+Patrick Hand and Charm are licensed under the SIL Open Font License, Version 1.1.
+Full text: https://openfontlicense.org
+
+Files taken unchanged from the @fontsource packages (version 6.0.0):
+  @fontsource/patrick-hand   Patrick Hand
+  @fontsource/charm          Charm

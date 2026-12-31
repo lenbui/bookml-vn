@@ -1,0 +1,8 @@
+/* Fonts bundled with the app (SIL Open Font License 1.1, from @fontsource 6.0.0): full Vietnamese.
+   Patrick Hand by Patrick Wagesreiter · Charm by Cadson Demak. exporter.js embeds the ones a drawing uses. */
+@font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:swap;src:url(patrick-hand-latin-400.woff2) format('woff2');unicode-range:U+0-7E,U+A0-101,U+104-10F,U+112-127,U+12A-167,U+16A-19F,U+1A2-1AE,U+1B1-2FF,U+2000-20AA,U+20AC-FFFF}
+@font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:swap;src:url(patrick-hand-vietnamese-400.woff2) format('woff2');unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Charm';font-style:normal;font-weight:400;font-display:swap;src:url(charm-latin-400.woff2) format('woff2');unicode-range:U+0-7E,U+A0-101,U+104-10F,U+112-127,U+12A-167,U+16A-19F,U+1A2-1AE,U+1B1-2FF,U+2000-20AA,U+20AC-FFFF}
+@font-face{font-family:'Charm';font-style:normal;font-weight:400;font-display:swap;src:url(charm-vietnamese-400.woff2) format('woff2');unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Charm';font-style:normal;font-weight:700;font-display:swap;src:url(charm-latin-700.woff2) format('woff2');unicode-range:U+0-7E,U+A0-101,U+104-10F,U+112-127,U+12A-167,U+16A-19F,U+1A2-1AE,U+1B1-2FF,U+2000-20AA,U+20AC-FFFF}
+@font-face{font-family:'Charm';font-style:normal;font-weight:700;font-display:swap;src:url(charm-vietnamese-700.woff2) format('woff2');unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+1EA0-1EF9,U+20AB}

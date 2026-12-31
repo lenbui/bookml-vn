@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="present">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Toán học">
+<meta property="og:site_name" content="Nhập môn học máy">
+<title>Toán học · Nhập môn học máy</title>
+<link rel="stylesheet" href="site_libs/katex/katex.min.css">
+<link rel="stylesheet" href="site_libs/site.css">
+
+</head>
+<body>
+<header class="top"><button class="menu" aria-label="Mục lục" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="index.html">Nhập môn học máy</a></header>
+<nav class="side"><ul><li><a href="lect01-intro-ml-vn.html"><span class="n">1</span>GIỚI THIỆU VỀ HỌC MÁY</a></li><li><a href="lect02-problem-ml-vn.html"><span class="n">2</span>BÀI TOÁN HỌC MÁY</a></li></ul><details class="nav-g"><summary class="nav-ch">Phần 1. Mô hình cơ bản</summary><ul><li><a href="lect03-linear-regression-ml-vn.html"><span class="n">3</span>MÔ HÌNH TUYẾN TÍNH (LINEAR MODEL)</a></li><li><a href="lect04-decision-tree-ml-vn.html"><span class="n">4</span>MÔ HÌNH CÂY QUYẾT ĐỊNH (DECISION TREE MODEL)</a></li><li><a href="lect05-instance-ml-vn.html"><span class="n">5</span>HỌC DỰA TRÊN THỂ HIỆN (INSTANCE-BASED LEARNING)</a></li><li><a href="lect06-stat-ml-vn.html"><span class="n">6</span>HỌC THỐNG KÊ (STATISTICAL LEARNING)</a></li><li><a href="lect07-ensemble-ml-vn.html"><span class="n">7</span>MÔ HÌNH HỌC KẾT HỢP (ENSEMBLE MODEL)</a></li><li><a href="lect07-feasel-ml-vn.html"><span class="n">8</span>LỰA CHỌN ĐẶC TRƯNG VÀ BIỂU DIỄN DỮ LIỆU</a></li><li><a href="lect07-gmm-ml-vn.html"><span class="n">9</span>MÔ HÌNH HỖN HỢP (MIXTURE MODELS)</a></li><li><a href="lect08-svm-ml-vn.html"><span class="n">10</span>MÁY VECTƠ HỖ TRỢ (SUPPORT VECTOR MACHINE — SVM)</a></li></ul></details><details class="nav-g"><summary class="nav-ch">Phần 2. Học sâu</summary><ul><li><a href="lect09-ann-dl-vn.html"><span class="n">11</span>MẠNG NƠ-RON NHÂN TẠO (NEURAL NETWORKS)</a></li><li><a href="lect09-dnn-dl-vn.html"><span class="n">12</span>MẠNG NƠ-RON SÂU (DEEP NEURAL NETWORKS)</a></li><li><a href="lect09-cnn-dl-vn.html"><span class="n">13</span>MẠNG NƠ-RON TÍCH CHẬP (CONVOLUTIONAL NEURAL NETWORKS)</a></li><li><a href="lect09-rnn-dl-vn.html"><span class="n">14</span>MÔ HÌNH CHUỖI (SEQUENCE MODELS)</a></li><li><a href="lect09-attention-dl-vn.html"><span class="n">15</span>CƠ CHẾ CHÚ Ý (ATTENTION MECHANISMS)</a></li><li><a href="lect09-gm-dl-vn.html"><span class="n">16</span>CÁC MÔ HÌNH TẠO SINH SÂU (DEEP GENERATIVE MODELS)</a></li></ul></details><details class="nav-g"><summary class="nav-ch">Phần 3. Học tăng cường</summary><ul><li><a href="lect10-mdp-vn.html"><span class="n">17</span>QUÁ TRÌNH QUYẾT ĐỊNH MARKOV (MARKOV DECISION PROCESSES)</a></li><li><a href="lect10-rl-vn.html"><span class="n">18</span>HỌC TĂNG CƯỜNG (REINFORCEMENT LEARNING)</a></li></ul></details><details class="nav-g" open><summary class="nav-ch">Phần 4. Phụ lục</summary><ul><li class="on"><a href="app-a.html"><span class="n">A</span>Toán học</a></li><li><a href="cg-1.html"><span class="n">B</span>Đồ Thị Tính Toán</a></li></ul></details></nav>
+<script>(function () { var s = document.querySelector('.side'), a = s.querySelector('.on'); if (a && a.offsetTop + a.offsetHeight > s.clientHeight - 40) s.scrollTop = a.offsetTop - s.clientHeight / 3; })();</script>
+<main><article><header class="lesson-h"><h1>Toán học</h1></header><h2 id="ky-hieu"><span class="no">A.1</span>Ký hiệu</h2>
+<table>
+<thead>
+<tr>
+<th align="left"><strong>Ký hiệu</strong></th>
+<th align="left"><strong>Ý nghĩa</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></td>
+<td align="left">Số vô hướng (scalar)</td>
+</tr>
+<tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.02778em;">w</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.03704em;">v</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol">x</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.03704em;">y</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></td>
+<td align="left">Vectơ cột (column vector)</td>
+</tr>
+<tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8805em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.07778em;">X</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.25555em;">Y</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></td>
+<td align="left">Ma trận (matrix)</td>
+</tr>
+<tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span></td>
+<td align="left">Tập hợp các số thực</td>
+</tr>
+<tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">Z</span></span></span></span></td>
+<td align="left">Tập hợp các số nguyên</td>
+</tr>
+<tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">N</span></span></span></span></td>
+<td align="left">Tập hợp các số tự nhiên</td>
+</tr>
+<tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td align="left">Không gian các vectơ thực <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span></span></span></span> chiều</td>
+</tr>
+<tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathcal" style="margin-right:0.14643em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathcal" style="margin-right:0.08222em;">Y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></td>
+<td align="left">Tập hợp (không gian đầu vào, đầu ra, ...)</td>
+</tr>
+<tr>
+<td align="left"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal">A</span></span></span></span></td>
+<td align="left">Thuật toán học (learning algorithm)</td>
+</tr>
+</tbody></table>
+<h2 id="toan-tu"><span class="no">A.2</span>Toán tử</h2>
+<table>
+<thead>
+<tr>
+<th align="center"><strong>Toán tử</strong></th>
+<th align="left"><strong>Ý nghĩa</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.02778em;">w</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord amsrm mtight">⊺</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td align="left">Chuyển vị (transpose)</td>
+</tr>
+<tr>
+<td align="center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.07778em;">X</span></span></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.25555em;">Y</span></span></span></span></span></span></td>
+<td align="left">Phép nhân ma trận</td>
+</tr>
+<tr>
+<td align="center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8901em;"></span><span class="mord"><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.07778em;">X</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8901em;"><span style="top:-3.139em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td align="left">Ma trận nghịch đảo (của ma trận vuông khả nghịch <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6861em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.07778em;">X</span></span></span></span></span></span>)</td>
+</tr>
+</tbody></table>
+<h2 id="xac-suat"><span class="no">A.3</span>Xác suất</h2>
+<table><thead><tr><th style="text-align:center"><strong>Ký hiệu</strong></th><th><strong>Ý nghĩa</strong></th></tr></thead><tbody><tr><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></td><td>biến ngẫu nhiên (random variable)</td></tr><tr><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8805em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.07778em;">X</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.25555em;">Y</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></td><td>biến ngẫu nhiên đa biến (multivariate)</td></tr><tr><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></td><td>giá trị cụ thể</td></tr><tr><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol">x</span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.03704em;">y</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span></td><td>vectơ giá trị cụ thể</td></tr><tr><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span></td><td>xác suất / hàm mật độ xác suất</td></tr></tbody></table>
+</article>
+<div class="pager"><a class="prev" href="lect10-rl-vn.html">← HỌC TĂNG CƯỜNG (REINFORCEMENT LEARNING)</a><a class="next" href="cg-1.html">Đồ Thị Tính Toán →</a></div>
+</main>
+<script>document.querySelectorAll('pre[data-copy]').forEach(function (p) { var b = document.createElement('button'); var slide = p.classList.contains('dm-code'); b.className = slide ? 'dm-copy' : 'copy'; b.type = 'button'; b.title = 'Chép mã'; b.textContent = 'Chép'; b.onclick = function () { var c = p.querySelector('code').cloneNode(true); c.querySelectorAll('.ln, .dm-ln').forEach(function (x) { x.remove(); }); var t = c.textContent.replace(/^ $/gm, ''), ok = function () { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = 'Chép'; }, 1400); }, old = function () { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} x.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old(); }; (slide ? p : p.parentNode).appendChild(b); });</script>
+
+<aside class="toc fold"><div class="toc-h">Trong bài</div><ul><li><a class="l2" href="#ky-hieu">A.1 Ký hiệu</a></li><li><a class="l2" href="#toan-tu">A.2 Toán tử</a></li><li><a class="l2" href="#xac-suat">A.3 Xác suất</a></li></ul></aside>
+<script>(function () {
+  var box = document.querySelector('.toc.fold'), links = [].slice.call(box.querySelectorAll('a')), cur = null, wait = false;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function set(li, open) { var b = li.querySelector(':scope > button'); if (b) { li.classList.toggle('shut', !open); b.setAttribute('aria-expanded', open); } }
+  box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { var li = b.parentNode; li.dataset.hand = '1'; set(li, li.classList.contains('shut')); } });
+  function spy() {
+    wait = false;
+    var k = 0, end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    for (var i = 0; i < heads.length; i++) if (heads[i] && heads[i].getBoundingClientRect().top <= (end ? window.innerHeight : 90)) k = i;
+    if (links[k] === cur) return;
+    if (cur) cur.classList.remove('on');
+    cur = links[k]; cur.classList.add('on');
+    box.querySelectorAll('li').forEach(function (li) { var here = li.contains(cur); if (here) delete li.dataset.hand; if (!li.dataset.hand) set(li, here); });
+    var r = cur.getBoundingClientRect(), v = box.getBoundingClientRect();
+    if (r.top < v.top + 40 || r.bottom > v.bottom - 20) box.scrollTop += r.top - v.top - v.height / 3;
+  }
+  function later() { if (!wait) { wait = true; requestAnimationFrame(spy); } }
+  addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); spy();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="present">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="GIỚI THIỆU VỀ HỌC MÁY">
+<meta property="og:site_name" content="Nhập môn học máy">
+<title>GIỚI THIỆU VỀ HỌC MÁY · Nhập môn học máy</title>
+<link rel="stylesheet" href="site_libs/katex/katex.min.css">
+<link rel="stylesheet" href="site_libs/site.css">
+
+</head>
+<body>
+<header class="top"><button class="menu" aria-label="Mục lục" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="index.html">Nhập môn học máy</a></header>
+<nav class="side"><ul><li class="on"><a href="lect01-intro-ml-vn.html"><span class="n">1</span>GIỚI THIỆU VỀ HỌC MÁY</a></li><li><a href="lect02-problem-ml-vn.html"><span class="n">2</span>BÀI TOÁN HỌC MÁY</a></li></ul><details class="nav-g"><summary class="nav-ch">Phần 1. Mô hình cơ bản</summary><ul><li><a href="lect03-linear-regression-ml-vn.html"><span class="n">3</span>MÔ HÌNH TUYẾN TÍNH (LINEAR MODEL)</a></li><li><a href="lect04-decision-tree-ml-vn.html"><span class="n">4</span>MÔ HÌNH CÂY QUYẾT ĐỊNH (DECISION TREE MODEL)</a></li><li><a href="lect05-instance-ml-vn.html"><span class="n">5</span>HỌC DỰA TRÊN THỂ HIỆN (INSTANCE-BASED LEARNING)</a></li><li><a href="lect06-stat-ml-vn.html"><span class="n">6</span>HỌC THỐNG KÊ (STATISTICAL LEARNING)</a></li><li><a href="lect07-ensemble-ml-vn.html"><span class="n">7</span>MÔ HÌNH HỌC KẾT HỢP (ENSEMBLE MODEL)</a></li><li><a href="lect07-feasel-ml-vn.html"><span class="n">8</span>LỰA CHỌN ĐẶC TRƯNG VÀ BIỂU DIỄN DỮ LIỆU</a></li><li><a href="lect07-gmm-ml-vn.html"><span class="n">9</span>MÔ HÌNH HỖN HỢP (MIXTURE MODELS)</a></li><li><a href="lect08-svm-ml-vn.html"><span class="n">10</span>MÁY VECTƠ HỖ TRỢ (SUPPORT VECTOR MACHINE — SVM)</a></li></ul></details><details class="nav-g"><summary class="nav-ch">Phần 2. Học sâu</summary><ul><li><a href="lect09-ann-dl-vn.html"><span class="n">11</span>MẠNG NƠ-RON NHÂN TẠO (NEURAL NETWORKS)</a></li><li><a href="lect09-dnn-dl-vn.html"><span class="n">12</span>MẠNG NƠ-RON SÂU (DEEP NEURAL NETWORKS)</a></li><li><a href="lect09-cnn-dl-vn.html"><span class="n">13</span>MẠNG NƠ-RON TÍCH CHẬP (CONVOLUTIONAL NEURAL NETWORKS)</a></li><li><a href="lect09-rnn-dl-vn.html"><span class="n">14</span>MÔ HÌNH CHUỖI (SEQUENCE MODELS)</a></li><li><a href="lect09-attention-dl-vn.html"><span class="n">15</span>CƠ CHẾ CHÚ Ý (ATTENTION MECHANISMS)</a></li><li><a href="lect09-gm-dl-vn.html"><span class="n">16</span>CÁC MÔ HÌNH TẠO SINH SÂU (DEEP GENERATIVE MODELS)</a></li></ul></details><details class="nav-g"><summary class="nav-ch">Phần 3. Học tăng cường</summary><ul><li><a href="lect10-mdp-vn.html"><span class="n">17</span>QUÁ TRÌNH QUYẾT ĐỊNH MARKOV (MARKOV DECISION PROCESSES)</a></li><li><a href="lect10-rl-vn.html"><span class="n">18</span>HỌC TĂNG CƯỜNG (REINFORCEMENT LEARNING)</a></li></ul></details><details class="nav-g"><summary class="nav-ch">Phần 4. Phụ lục</summary><ul><li><a href="app-a.html"><span class="n">A</span>Toán học</a></li><li><a href="cg-1.html"><span class="n">B</span>Đồ Thị Tính Toán</a></li></ul></details></nav>
+<script>(function () { var s = document.querySelector('.side'), a = s.querySelector('.on'); if (a && a.offsetTop + a.offsetHeight > s.clientHeight - 40) s.scrollTop = a.offsetTop - s.clientHeight / 3; })();</script>
+<main><article><header class="lesson-h"><h1>GIỚI THIỆU VỀ HỌC MÁY</h1></header><h2 id="hoc-may-machine-learning"><span class="no">1.1</span>Học máy (Machine Learning)</h2>
+<h3 id="hoc-may">Học máy</h3>
+<h4 id="bai-toan-hoc-la-gi">Bài toán Học là gì?</h4>
+<div class="definition">
+
+<p><strong>Học (Learning)</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4637em;"></span><span class="mrel">≡</span></span></span></span> Cải thiện hiệu năng thông qua kinh nghiệm đối với một nhiệm vụ nào đó:</p>
+<ul>
+<li>Cải thiện trên nhiệm vụ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span> (<em>Task</em>),</li>
+<li>dựa trên thước đo hiệu năng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> (<em>Performance measure</em>),</li>
+<li>thông qua kinh nghiệm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span></span></span></span> (<em>Experience</em>).</li>
+</ul>
+</div>
+
+
+<blockquote>
+<p>&quot;Một chương trình máy tính được gọi là học từ kinh nghiệm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span></span></span></span> đối với một lớp các nhiệm vụ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span> và thước đo hiệu năng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span>, nếu hiệu năng của nó trên các nhiệm vụ thuộc <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span>, được đo bằng <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span>, được cải thiện theo kinh nghiệm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span></span></span></span>.&quot;
+– <em>Tom Mitchell (1997)</em></p>
+</blockquote>
+<figure class=""><img src="assets/6b43563b0ab8.svg" alt="" loading="lazy"></figure>
+<h4 id="hoc-quy-nap-inductive-learning">Học quy nạp (Inductive Learning)</h4>
+<ul>
+<li><strong>Quy nạp (Induction)</strong>: Khái quát hóa từ các ví dụ cụ thể để rút ra các quy luật tổng quát (nền tảng của Học máy).</li>
+<li><strong>Diễn dịch (Deduction)</strong>: Suy luận ra các kết luận cụ thể từ các tiền đề tổng quát đã biết (nền tảng của Logic truyền thống).</li>
+</ul>
+<figure class=""><img src="assets/dc98d735bdcf.svg" alt="" loading="lazy"></figure>
+<h4 id="hoc-may-so-voi-lap-trinh-truyen-thong">Học máy so với Lập trình truyền thống</h4>
+<ul>
+<li><strong>Lập trình truyền thống (Traditional Programming)</strong>: Con người cung cấp <strong>Dữ liệu (Data)</strong> và <strong>Các quy tắc/Chương trình (Rules/Program)</strong>. Máy tính thực thi và trả về <strong>Kết quả (Answers)</strong>.</li>
+<li><strong>Học máy (Machine Learning)</strong>: Con người cung cấp <strong>Dữ liệu (Data)</strong> và <strong>Kết quả mẫu/Nhãn (Answers/Labels)</strong>. Máy tính tự tìm ra <strong>Các quy tắc/Mô hình (Rules/Model)</strong> để sau đó dự đoán trên dữ liệu mới.</li>
+</ul>
+<figure class=""><img src="assets/c06c1d11964f.svg" alt="" loading="lazy"></figure>
+<h4 id="hoc-may-va-tri-tue-nhan-tao">Học máy và Trí tuệ nhân tạo</h4>
+<ul>
+<li><strong>Trí tuệ nhân tạo (Artificial Intelligence - AI)</strong>: Lĩnh vực khoa học rộng lớn nghiên cứu cách xây dựng các hệ thống có khả năng mô phỏng trí thông minh và năng lực nhận thức của con người.</li>
+<li><strong>Học máy (Machine Learning - ML)</strong>: Một nhánh con của AI, tập trung vào việc phát triển các thuật toán cho phép máy tính tự học các quy luật từ dữ liệu thay vì được lập trình cứng.</li>
+<li><strong>Học sâu (Deep Learning - DL)</strong>: Một nhánh con của ML sử dụng các mạng nơ-ron nhân tạo nhiều lớp (multi-layered neural networks) để tự động trích xuất các đặc trưng biểu diễn phức tạp từ dữ liệu thô.</li>
+<li><strong>Trí tuệ nhân tạo tạo sinh (Generative AI - GenAI)</strong>: Một nhánh con của Học sâu tập trung vào các mô hình có khả năng <em>tạo sinh</em> dữ liệu mới (văn bản, hình ảnh, âm thanh, video, mã nguồn...) có phân bố tương tự dữ liệu huấn luyện.</li>
+</ul>
+<blockquote>
+<p><strong>Lưu ý phân biệt quan trọng (GenAI và AGI):</strong>
+Nhiều tài liệu đôi khi nhầm lẫn giữa <strong>GenAI</strong> và <strong>AGI</strong>. Trong khi <strong>Generative AI (GenAI)</strong> là các mô hình tạo sinh nội dung hiện đã rất phổ biến (như ChatGPT, Gemini, Midjourney), thì <strong>Trí tuệ nhân tạo tổng quát (Artificial General Intelligence - AGI)</strong> là khái niệm chỉ một hệ thống AI giả định có khả năng hiểu, học và thực hiện <em>mọi</em> nhiệm vụ trí tuệ ở mức tương đương hoặc vượt con người. AGI hiện vẫn là mục tiêu nghiên cứu dài hạn, không phải là một nhánh con của GenAI.</p>
+</blockquote>
+<figure class=""><img src="assets/ed5c9189da1d.png" alt="" style="width:90%" loading="lazy"></figure>
+<blockquote>
+<p><strong>Cập nhật hiện đại — Mô hình nền tảng (Foundation Models):</strong>
+Trong kỷ nguyên Học sâu hiện đại, nhiều hệ thống AI tiên tiến được xây dựng dựa trên <strong>Mô hình nền tảng (Foundation Models)</strong> — các mô hình mạng nơ-ron quy mô cực lớn được huấn luyện trước (<em>pre-trained</em>) trên lượng dữ liệu khổng lồ và đa dạng, sau đó có thể thích nghi (tinh chỉnh - <em>fine-tuning</em> hoặc gợi nhắc - <em>prompting</em>) để giải quyết hàng loạt tác vụ khác nhau. Các Mô hình Ngôn ngữ Lớn (LLMs) và mô hình đa phương thức (Multimodal Models) chính là những đại diện tiêu biểu của hướng tiếp cận này.</p>
+</blockquote>
+<h2 id="tac-tu-hoc-tap-learning-agent"><span class="no">1.2</span>Tác tử học tập (Learning Agent)</h2>
+<h4 id="tai-sao-tac-tu-can-kha-nang-hoc">Tại sao tác tử cần khả năng học?</h4>
+<figure class=""><img src="assets/7b6c22480fa1.svg" alt="" loading="lazy"></figure>
+<ol>
+<li><strong>Môi trường chưa biết trước (Unknown Environments)</strong>: Người thiết kế không thể lường trước mọi trạng thái hoặc tình huống tương tác có thể xảy ra trong thực tế.</li>
+<li><strong>Môi trường thay đổi theo thời gian (Changing Environments)</strong>: Thế giới thực luôn biến đổi; các chương trình viết cứng quy tắc sẽ nhanh chóng trở nên lỗi thời.</li>
+<li><strong>Tính hiệu quả (Efficiency)</strong>: Trong nhiều bài toán phức tạp (như điều khiển robot đi bộ hay nhận dạng khuôn mặt), việc để tác tử tự &quot;học&quot; từ dữ liệu dễ dàng và hiệu quả hơn nhiều so với việc con người tự viết tay từng quy tắc.</li>
+</ol>
+<h4 id="cac-yeu-to-cau-thanh-viec-hoc">Các yếu tố cấu thành việc học</h4>
+<p>Cách một tác tử học phụ thuộc vào bốn yếu tố cốt lõi:</p>
+<ol>
+<li><strong>Thành phần cần cải thiện (Component)</strong>: Bộ phận nào của tác tử đang được cải thiện? (ví dụ: mô hình thế giới, chính sách hành động, hàm hữu ích).</li>
+<li><strong>Tri thức tiên nghiệm (Prior Knowledge)</strong>: Tác tử đã biết sẵn những thông tin hay giả định gì trước khi học?</li>
+<li><strong>Biểu diễn (Representation)</strong>: Dữ liệu và hàm mục tiêu được biểu diễn như thế nào? (ví dụ: trọng số tuyến tính, cây quyết định, mạng nơ-ron nhân tạo...).</li>
+<li><strong>Phản hồi (Feedback)</strong>: Tín hiệu phản hồi nào từ môi trường được sử dụng để hướng dẫn quá trình học?</li>
+</ol>
+<figure class=""><img src="assets/774ca5322e03.svg" alt="" loading="lazy"></figure>
+<h4 id="cac-thanh-phan-co-the-hoc-duoc">Các thành phần có thể học được</h4>
+<p>Hầu như mọi bộ phận trong một tác tử thông minh đều có thể được học từ dữ liệu:</p>
+<ol>
+<li><strong>Thành phần nguyên tử / Chính sách trực tiếp (Atomic Components)</strong>: Ánh xạ trực tiếp từ trạng thái (hoặc nhận thức) sang hành động.</li>
+<li><strong>Mô hình thế giới (World Models)</strong>: Dự đoán trạng thái tiếp theo khi biết trạng thái hiện tại và hành động được thực hiện (<em>Mô hình chuyển trạng thái - Transition Model</em>).</li>
+<li><strong>Hàm hữu ích (Utility Functions)</strong>: Học mức độ mong muốn (giá trị) của một trạng thái đối với tác tử.</li>
+<li><strong>Hàm giá trị hành động (Action-Value Functions)</strong>: Học tổng phần thưởng kỳ vọng trong tương lai khi thực hiện một hành động tại một trạng thái cụ thể (giá trị <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> — <em>Q-values</em>).</li>
+<li><strong>Mục tiêu (Goals)</strong>: Suy luận ra các mục tiêu cấp cao cần đạt được.</li>
+</ol>
+<h4 id="cac-dang-phan-hoi-cac-mo-hinh-hoc-tap">Các dạng phản hồi (Các mô hình học tập)</h4>
+<p>Loại tín hiệu phản hồi sẽ quyết định lớp thuật toán học máy tương ứng:</p>
+<ul>
+<li><p><strong>Học có giám sát (Supervised Learning)</strong>: Tác tử quan sát các <strong>cặp Đầu vào – Đầu ra</strong> (có &quot;giáo viên&quot; cung cấp đáp án đúng).</p>
+<ul>
+<li><em>Nhiệm vụ</em>: Học một hàm ánh xạ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord boldsymbol">x</span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span>.</li>
+<li><em>Ví dụ</em>: Phân lớp hình ảnh, lọc thư rác (Spam Detection).</li>
+</ul>
+</li>
+<li><p><strong>Học không giám sát (Unsupervised Learning)</strong>: Tác tử tự khám phá các <strong>mẫu hình/cấu trúc ẩn (Patterns)</strong> trong dữ liệu mà không có nhãn đi kèm.</p>
+<ul>
+<li><em>Nhiệm vụ</em>: Tìm cấu trúc hoặc phân bố tiềm ẩn của dữ liệu đầu vào <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4444em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol">x</span></span></span></span></span></span>.</li>
+<li><em>Ví dụ</em>: Phân cụm (Clustering), Giảm chiều dữ liệu (Dimensionality Reduction).</li>
+</ul>
+</li>
+<li><p><strong>Học tăng cường (Reinforcement Learning)</strong>: Tác tử học thông qua tương tác với môi trường và nhận <strong>Phần thưởng / Hình phạt (Rewards / Punishments)</strong>.</p>
+<ul>
+<li><em>Nhiệm vụ</em>: Học một chính sách (Policy) nhằm tối đa hóa tổng phần thưởng kỳ vọng dài hạn.</li>
+<li><em>Ví dụ</em>: Chơi cờ vua/cờ vây, điều hướng robot.</li>
+</ul>
+</li>
+<li><p><strong>Học bán giám sát (Semi-Supervised Learning)</strong>: Kết hợp một lượng nhỏ dữ liệu có nhãn với một lượng lớn dữ liệu chưa gán nhãn để cải thiện hiệu năng học.</p>
+</li>
+<li><p><strong>Học tự giám sát (Self-Supervised Learning - SSL)</strong>: Tác tử tự tạo ra tín hiệu giám sát (nhãn giả) trực tiếp từ cấu trúc nội tại của dữ liệu chưa gán nhãn (ví dụ: che đi một phần dữ liệu và dự đoán phần bị che). Đây là nền tảng huấn luyện cho các mô hình ngôn ngữ lớn (LLMs) và mô hình thị giác hiện đại.</p>
+</li>
+</ul>
+<h4 id="quy-trinh-lam-viec-cua-hoc-may-machine-learning-workflow">Quy trình làm việc của Học máy (Machine Learning Workflow)</h4>
+<p>Một cách tiếp cận có hệ thống để xây dựng và vận hành các hệ thống Học máy:</p>
+<ol>
+<li><strong>Thu thập dữ liệu (Data Collection)</strong>: Thu thập dữ liệu thô từ các nguồn khác nhau (dữ liệu chính là &quot;nhiên liệu&quot; của Học máy).</li>
+<li><strong>Chuẩn bị dữ liệu và Phân tích khám phá (Data Preparation &amp; EDA)</strong>:<ul>
+<li><em>Phân tích khám phá dữ liệu (Exploratory Data Analysis - EDA)</em>: Trực quan hóa và thống kê mô tả để hiểu phân bố dữ liệu, tương quan giữa các đặc trưng và phát hiện bất thường.</li>
+<li><em>Tiền xử lý dữ liệu (Data Preprocessing)</em>: Làm sạch dữ liệu, xử lý giá trị thiếu (missing values), chuẩn hóa/quy đổi tỷ lệ (normalization/standardization) và biến đổi đặc trưng.</li>
+<li><em>Lưu ý thực hành</em>: Cần phân chia dữ liệu thành <strong>Tập huấn luyện (Training set)</strong>, <strong>Tập kiểm định (Validation set)</strong> và <strong>Tập kiểm tra (Test set)</strong> trước khi tính các tham số tiền xử lý (như trung bình, độ lệch chuẩn) để tránh hiện tượng <strong>rò rỉ dữ liệu (Data Leakage)</strong>.</li>
+</ul>
+</li>
+<li><strong>Xây dựng mô hình (Model Building)</strong>: Lựa chọn thuật toán, thiết kế kiến trúc và huấn luyện mô hình trên tập huấn luyện; tinh chỉnh siêu tham số (hyperparameters) trên tập kiểm định.</li>
+<li><strong>Đánh giá (Evaluation)</strong>: Kiểm định mô hình trên dữ liệu chưa từng thấy (tập kiểm tra) để đo lường khả năng tổng quát hóa (generalization).</li>
+<li><strong>Triển khai (Deployment)</strong>: Tích hợp mô hình đã huấn luyện vào môi trường sản phẩm thực tế (production environment).</li>
+<li><strong>Giám sát và bảo trì (Monitoring)</strong>: Theo dõi liên tục hiệu năng mô hình trong thực tế để phát hiện hiện tượng <strong>trôi dạt dữ liệu / khái niệm (Data Drift / Concept Drift)</strong> và huấn luyện lại khi cần thiết.</li>
+</ol>
+<figure class=""><img src="assets/6f0a762b451e.svg" alt="" loading="lazy"></figure>
+<blockquote>
+<p><strong>Cập nhật hiện đại — Data-centric AI &amp; MLOps:</strong></p>
+<ul>
+<li><strong>AI lấy dữ liệu làm trung tâm (Data-centric AI)</strong>: Thay vì chỉ tập trung tinh chỉnh thuật toán (Model-centric AI), thực tiễn hiện đại nhấn mạnh việc nâng cao có hệ thống chất lượng dữ liệu (làm sạch nhãn, cân bằng phân bố, xử lý ngoại lai) thường mang lại bước nhảy vọt về hiệu năng hơn là chỉ đổi mô hình.</li>
+<li><strong>MLOps (Machine Learning Operations)</strong>: Tập hợp các phương pháp và công cụ giúp tự động hóa, chuẩn hóa và quản trị toàn bộ vòng đời Học máy — từ quản lý phiên bản dữ liệu/mô hình, kiểm thử, triển khai liên tục (CI/CD) đến giám sát hiệu năng trên môi trường thực tế.</li>
+</ul>
+</blockquote>
+<h2 id="du-lieu-data"><span class="no">1.3</span>Dữ liệu (Data)</h2>
+<h4 id="cac-kieu-du-lieu-types-of-data">Các kiểu dữ liệu (Types of Data)</h4>
+<ul>
+<li><p><strong>Dữ liệu dạng bản ghi (Record)</strong></p>
+<ul>
+<li><p>Bản ghi quan hệ (Relational records — các bảng trong cơ sở dữ liệu)</p>
+</li>
+<li><p>Ma trận dữ liệu (Data matrix): ma trận số học</p>
+</li>
+<li><p>Dữ liệu văn bản (Document data): các tài liệu văn bản</p>
+</li>
+<li><p>Dữ liệu giao dịch (Transaction data): giỏ hàng, lịch sử mua sắm</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Dữ liệu đồ thị và mạng (Graph and network)</strong></p>
+<ul>
+<li><p>Mạng lưới World Wide Web</p>
+</li>
+<li><p>Mạng xã hội hoặc mạng thông tin</p>
+</li>
+<li><p>Cấu trúc phân tử (Molecular structures)</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Dữ liệu có thứ tự (Ordered)</strong></p>
+<ul>
+<li><p>Dữ liệu video: chuỗi các khung hình (images) theo thời gian</p>
+</li>
+<li><p>Dữ liệu thời gian (Temporal data): chuỗi thời gian (time-series)</p>
+</li>
+<li><p>Dữ liệu tuần tự (Sequential data): chuỗi các sự kiện/giao dịch</p>
+</li>
+<li><p>Dữ liệu trình tự gen (Genetic sequence data): chuỗi DNA, RNA, protein</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Dữ liệu không gian, hình ảnh và đa phương tiện (Spatial, image and multimedia)</strong></p>
+<ul>
+<li><p>Dữ liệu không gian (Spatial data): bản đồ, tọa độ địa lý (GIS)</p>
+</li>
+<li><p>Dữ liệu hình ảnh (Image data)</p>
+</li>
+<li><p>Dữ liệu video và âm thanh (Video &amp; audio data)</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="tap-du-lieu-data-sets">Tập dữ liệu (Data Sets)</h4>
+<div class="definition">
+
+<ul>
+<li><p><strong><span style="color: blue">Tập dữ liệu (Data sets)</span></strong> được cấu thành từ tập hợp các đối tượng dữ liệu.</p>
+</li>
+<li><p><strong>Một đối tượng dữ liệu (Data object)</strong> đại diện cho một <strong>thực thể (entity)</strong> (còn được gọi là <span style="color: blue">mẫu (samples)</span>, ví dụ (examples), thể hiện (instances), điểm dữ liệu (data points), đối tượng (objects), hay bộ giá trị (tuples)).</p>
+</li>
+<li><p>Các đối tượng dữ liệu được mô tả thông qua các <strong>thuộc tính (attributes)</strong>.</p>
+</li>
+</ul>
+</div>
+
+
+<h4 id="thuoc-tinh-attributes">Thuộc tính (Attributes)</h4>
+<div class="definition">
+
+<p><strong>Một thuộc tính (Attribute)</strong> (còn gọi là chiều - <em>dimension</em>, đặc trưng - <em>feature</em>, hay biến - <em>variable</em>) là một trường dữ liệu biểu diễn một tính chất hoặc đặc điểm của đối tượng dữ liệu.</p>
+</div>
+
+
+
+<table><thead><tr><th><strong>Tập dữ liệu (Data set)</strong></th><th><strong>Đối tượng dữ liệu (Entities)</strong></th><th><strong>Ví dụ về Thuộc tính (Attributes)</strong></th></tr></thead><tbody><tr><td>Cơ sở dữ liệu bán hàng</td><td>Khách hàng, sản phẩm, hóa đơn</td><td>Mã khách hàng, tuổi, giá bán, số lượng mua</td></tr><tr><td>Cơ sở dữ liệu y tế</td><td>Bệnh nhân, phác đồ điều trị</td><td>Nhịp tim, huyết áp, nhóm máu, liều lượng thuốc</td></tr><tr><td>Cơ sở dữ liệu đại học</td><td>Sinh viên, giảng viên, học phần</td><td>Mã sinh viên, điểm trung bình (GPA), số tín chỉ</td></tr></tbody></table>
+<h4 id="cac-loai-thuoc-tinh-attribute-types">Các loại thuộc tính (Attribute Types)</h4>
+<ul>
+<li><p><strong>Định danh (Nominal)</strong>: Biểu diễn các danh mục, trạng thái hoặc &quot;tên gọi của sự vật&quot; (không có thứ tự so sánh lớn hơn/nhỏ hơn).</p>
+<ul>
+<li><p>Màu tóc = {nâu đỏ, đen, vàng hoe, nâu, xám, đỏ, trắng}</p>
+</li>
+<li><p>Tình trạng hôn nhân, nghề nghiệp, mã số định danh (ID), mã bưu chính (zip codes)</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Nhị phân (Binary)</strong>: Là thuộc tính định danh chỉ có đúng hai trạng thái (thường ký hiệu là <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> và <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>).</p>
+<ul>
+<li><p><em>Đối xứng (Symmetric)</em>: Hai trạng thái có tầm quan trọng như nhau (ví dụ: giới tính trong các khảo sát thông thường).</p>
+</li>
+<li><p><em>Bất đối xứng (Asymmetric)</em>: Hai trạng thái không quan trọng như nhau (ví dụ: kết quả xét nghiệm y tế <em>dương tính</em> so với <em>âm tính</em>, trong đó trạng thái dương tính thường hiếm gặp và được quan tâm đặc biệt hơn).</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Thứ bậc (Ordinal)</strong>: Các giá trị có thứ tự sắp xếp mang ý nghĩa, nhưng khoảng cách (độ lớn) giữa các giá trị liên tiếp không được xác định rõ ràng.</p>
+<ul>
+<li><p>Kích cỡ = {nhỏ, vừa, lớn}</p>
+</li>
+<li><p>Xếp loại học lực (A, B, C, D, F), thứ hạng (rankings)</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="cac-loai-thuoc-tinh-so-numeric-attribute-types">Các loại thuộc tính số (Numeric Attribute Types)</h4>
+<ul>
+<li><p>Biểu diễn đại lượng định lượng (số nguyên hoặc số thực).</p>
+</li>
+<li><p><strong>Thang đo khoảng (Interval scale)</strong>: Được đo trên một thang gồm các đơn vị có kích thước bằng nhau và có thứ tự, nhưng <strong>không có điểm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> tuyệt đối</strong> (tức giá trị <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> không có nghĩa là &quot;không có gì&quot;; do đó phép cộng/trừ có nghĩa, nhưng phép chia tỷ lệ không có nghĩa — ví dụ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">2</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span></span></span></span> không &quot;nóng gấp đôi&quot; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord">C</span></span></span></span></span>).</p>
+<ul>
+<li><p>Nhiệt độ theo độ C (Celsius) hoặc độ F (Fahrenheit)</p>
+</li>
+<li><p>Ngày tháng trên lịch</p>
+</li>
+</ul>
+</li>
+<li><p><strong>Thang đo tỷ lệ (Ratio scale)</strong>: Có <strong>điểm <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> tuyệt đối tự nhiên</strong> (nên cả phép trừ lẫn phép chia tỷ lệ đều có ý nghĩa — ví dụ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span><span class="mord text"><span class="mord"> m</span></span></span></span></span> dài gấp đôi <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mord text"><span class="mord"> m</span></span></span></span></span>).</p>
+<ul>
+<li><p>Nhiệt độ theo độ Kelvin (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">0</span><span class="mord text"><span class="mord"> K</span></span></span></span></span> là độ không tuyệt đối)</p>
+</li>
+<li><p>Độ dài, cân nặng</p>
+</li>
+<li><p>Số đếm (counts)</p>
+</li>
+<li><p>Giá trị tiền tệ (monetary quantities)</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="thuoc-tinh-roi-rac-so-voi-lien-tuc-discrete-vs-continuous-attributes">Thuộc tính Rời rạc so với Liên tục (Discrete vs. Continuous Attributes)</h4>
+<ul>
+<li><p><strong>Thuộc tính rời rạc (Discrete Attribute)</strong>: Chỉ nhận một tập giá trị hữu hạn hoặc vô hạn đếm được.</p>
+<ul>
+<li><p>Mã bưu chính (zip codes)</p>
+</li>
+<li><p>Nghề nghiệp, số lượng sản phẩm</p>
+</li>
+</ul>
+<p><strong>Ghi chú</strong>: Đôi khi được biểu diễn bằng các biến số nguyên; thuộc tính nhị phân là một trường hợp đặc biệt của thuộc tính rời rạc.</p>
+</li>
+<li><p><strong>Thuộc tính liên tục (Continuous Attribute)</strong>: Nhận các giá trị là số thực trong một khoảng nào đó (trên máy tính thường được biểu diễn bằng số thực dấu phẩy động - <em>floating-point numbers</em>).</p>
+<ul>
+<li><p>Nhiệt độ</p>
+</li>
+<li><p>Chiều cao hoặc cân nặng</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="mot-so-tap-du-lieu-mau-sample-datasets">Một số tập dữ liệu mẫu (Sample datasets)</h4>
+<ul>
+<li><p><strong>Tập dữ liệu giá nhà Boston (Boston Housing)</strong>: Chứa dữ liệu nhà ở của 506 khu vực điều tra dân số tại Boston từ cuộc tổng điều tra năm 1970. <em>(Lưu ý thực hành hiện đại: Bộ dữ liệu này đã bị loại bỏ khỏi thư viện <code>scikit-learn</code> từ phiên bản 1.2 do chứa thuộc tính liên quan đến định kiến chủng tộc; trong thực hành ngày nay, sinh viên nên sử dụng bộ dữ liệu <strong>California Housing</strong> để thay thế).</em></p>
+<figure class=""><img src="assets/439afe57ccfd.svg" alt="" loading="lazy"></figure>
+</li>
+<li><p><strong>Tập dữ liệu hoa Diên vĩ (Iris dataset)</strong>: Ghi lại các phép đo (tính bằng cm) của bốn thuộc tính: chiều dài đài hoa (<em>sepal length</em>), chiều rộng đài hoa (<em>sepal width</em>), chiều dài cánh hoa (<em>petal length</em>) và chiều rộng cánh hoa (<em>petal width</em>) cho 50 bông hoa thuộc mỗi loài trong 3 loài hoa diên vĩ (tổng cộng 150 mẫu).</p>
+<figure class=""><img src="assets/a724e594b0eb.svg" alt="" loading="lazy"></figure>
+</li>
+<li><p><strong>Tập dữ liệu tin tức BBC (BBC News dataset)</strong>: Tập dữ liệu phân lớp văn bản gồm các bài báo được gán nhãn theo chủ đề.</p>
+<table><thead><tr><th><strong>#</strong></th><th><strong>Nội dung văn bản (sentences)</strong></th><th><strong>Lớp (class)</strong></th></tr></thead><tbody><tr><td>0</td><td>Labour plans maternity pay rise\n\nMaternity p...</td><td>politics</td></tr><tr><td>1</td><td>Watchdog probes e-mail deletions\n\nThe inform...</td><td>politics</td></tr><tr><td>2</td><td>Hewitt decries &#39;career sexism&#39;\n\nPlans to ext...</td><td>politics</td></tr><tr><td>3</td><td>Labour chooses Manchester\n\nThe Labour Party ...</td><td>politics</td></tr><tr><td>4</td><td>Brown ally rejects Budget spree\n\nChancellor ...</td><td>politics</td></tr><tr><td>...</td><td>...</td><td>...</td></tr><tr><td>2220</td><td>Trial begins of Spain&#39;s top banker\n\nThe tria...</td><td>business</td></tr><tr><td>2221</td><td>UK economy ends year with spurt\n\nThe UK econ...</td><td>business</td></tr><tr><td>2222</td><td>HealthSouth ex-boss goes on trial\n\nThe forme...</td><td>business</td></tr><tr><td>2223</td><td>Euro firms miss out on optimism\n\nMore than 9...</td><td>business</td></tr><tr><td>2224</td><td>Lacroix label bought by US firm\n\nLuxury good...</td><td>business</td></tr></tbody></table>
+</li>
+</ul>
+<h4 id="quy-mo-du-lieu-cua-cac-mo-hinh-ngon-ngu-lon-large-language-models">Quy mô dữ liệu của các Mô hình Ngôn ngữ Lớn (Large Language Models)</h4>
+<table><thead><tr><th>Năm</th><th>Mô hình</th><th style="text-align:center">Số lượng tham số</th><th style="text-align:right">Kích thước tập dữ liệu</th></tr></thead><tbody><tr><td>2018</td><td>ELMo</td><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">9.36</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">7</span></span></span></span></span></span></span></span></span></span></span></span></td><td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span> 6 GB *</td></tr><tr><td>2019</td><td>BERT</td><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">8</span></span></span></span></span></span></span></span></span></span></span></span></td><td style="text-align:right">16 GB</td></tr><tr><td>2019</td><td>Megatron-LM</td><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span></span></span></td><td style="text-align:right">174 GB</td></tr><tr><td>2020</td><td><strong>GPT-3</strong></td><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.75</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">11</span></span></span></span></span></span></span></span></span></span></span></span></td><td style="text-align:right">570 GB</td></tr><tr><td>2020</td><td>GShard</td><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6.00</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">11</span></span></span></span></span></span></span></span></span></span></span></span></td><td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">†</span></span></span></span></td></tr><tr><td>2021</td><td>Switch-C</td><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.57</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span></span></span></span></span></span></span></span></td><td style="text-align:right">745 GB</td></tr><tr><td>2021</td><td>Gopher</td><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">11</span></span></span></span></span></span></span></span></span></span></span></span></td><td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span> 1800 GB <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">‡</span></span></span></span></td></tr><tr><td>2022</td><td>PaLM</td><td style="text-align:center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">11</span></span></span></span></span></span></span></span></span></span></span></span></td><td style="text-align:right"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span> 4680 GB <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">§</span></span></span></span></td></tr></tbody></table>
+<dl><dt>*</dt><dd>1 tỷ từ (<em>words</em>)</dd><dt><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">†</span></span></span></span></dt><dd>25 tỷ mẫu huấn luyện (100 ngôn ngữ)</dd><dt><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">‡</span></span></span></span></dt><dd>300 tỷ đơn vị từ (<em>tokens</em>)</dd><dt><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">§</span></span></span></span></dt><dd>780 tỷ đơn vị từ (<em>tokens</em>)</dd></dl>
+<blockquote>
+<p><strong>Cập nhật hiện đại (2023–2025):</strong> Quy mô dữ liệu huấn luyện đã tiếp tục tăng vọt lên mức hàng chục nghìn tỷ token (ví dụ: <strong>Llama 3</strong> của Meta được huấn luyện trên hơn <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span></span></span></span></span></span></span></span> tokens — gấp gần 20 lần PaLM). Đồng thời, thay vì chỉ tăng số lượng tham số dày đặc (<em>dense</em>), các mô hình tiên tiến (như GPT-4, Mixtral, DeepSeek-V3/R1, Gemini) sử dụng kiến trúc <strong>Hỗn hợp chuyên gia (Mixture-of-Experts - MoE)</strong> để chỉ kích hoạt một phần nhỏ tham số cho mỗi token, giúp tối ưu mạnh chi phí tính toán.</p>
+</blockquote>
+<h4 id="luong-du-lieu-do-lon-den-muc-nao">Lượng dữ liệu đó lớn đến mức nào?</h4>
+<p>Nếu một người đọc hết một cuốn sách dày 400 trang mỗi ngày, thì phải mất bao lâu để đọc hết lượng thông tin tương đương với tập dữ liệu huấn luyện của GPT-3?</p>
+<ol>
+<li><p>2 năm</p>
+</li>
+<li><p>20 năm</p>
+</li>
+<li><p>200 năm</p>
+</li>
+<li><p><strong>&gt; 2000 năm</strong> <em>(Đáp án đúng: Với khoảng 300 tỷ token <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span> 225 tỷ từ, và mỗi cuốn sách 400 trang chứa khoảng 100.000 từ, lượng dữ liệu này tương đương ~2,25 triệu cuốn sách — tức mất hơn <strong>6.000 năm</strong> đọc liên tục mỗi ngày!)</em></p>
+</li>
+</ol>
+<h4 id="thuoc-tinh-dang-tensor-tensor-based-attributes">Thuộc tính dạng Tensor (Tensor-based Attributes)</h4>
+<div class="definition">
+
+<p>Một <strong>tensor</strong> là sự tổng quát hóa của ma trận thành mảng nhiều chiều — một bảng hữu hạn các giá trị số được đánh chỉ số dọc theo nhiều chiều rời rạc.</p>
+<ul>
+<li><p>Tensor 0 chiều (0D tensor) là một <strong>vô hướng (scalar)</strong> (ví dụ: một con số duy nhất).</p>
+</li>
+<li><p>Tensor 1 chiều (1D tensor) là một <strong>vectơ (vector)</strong> (ví dụ: một đoạn mẫu âm thanh, vectơ đặc trưng của một đối tượng).</p>
+</li>
+<li><p>Tensor 2 chiều (2D tensor) là một <strong>ma trận (matrix)</strong> (ví dụ: một ảnh mức xám kích thước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">cao</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">rộng</span></span></span></span></span>, hoặc một bảng dữ liệu).</p>
+</li>
+<li><p>Tensor 3 chiều (3D tensor) (ví dụ: một ảnh màu đa kênh RGB kích thước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">cao</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">rộng</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>).</p>
+</li>
+<li><p>Tensor 4 chiều (4D tensor) (ví dụ: một chuỗi ảnh màu / đoạn video, hoặc một lô dữ liệu — <em>mini-batch</em> — gồm nhiều ảnh màu).</p>
+</li>
+</ul>
+</div>
+
+
+
+
+<figure class=""><img src="assets/13c7fd033765.svg" alt="" loading="lazy"></figure>
+<h4 id="tap-du-lieu-mau-mnist">Tập dữ liệu mẫu MNIST</h4>
+<ul>
+<li>Gồm các ảnh chữ số viết tay mức xám kích thước <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">28</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">28</span></span></span></span> điểm ảnh, chia thành 60.000 mẫu huấn luyện (train samples) và 10.000 mẫu kiểm tra (test samples) thuộc 10 lớp từ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> đến <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">9</span></span></span></span>.</li>
+</ul>
+<figure class=""><img src="assets/753991e7b881.png" alt="" loading="lazy"></figure>
+<h2 id="kham-pha-du-lieu-exploration"><span class="no">1.4</span>Khám phá dữ liệu (Exploration)</h2>
+<h4 id="truc-quan-hoa-du-lieu-data-visualization">Trực quan hóa dữ liệu (Data Visualization)</h4>
+<div class="definition">
+
+<p><strong>Trực quan hóa dữ liệu (Visualization)</strong> là quá trình chuyển đổi dữ liệu sang <strong>dạng hình ảnh trực quan</strong> hoặc <strong>dạng bảng biểu</strong> để có thể phân tích và báo cáo các đặc tính của dữ liệu cũng như mối quan hệ giữa các đối tượng hoặc thuộc tính dữ liệu.</p>
+</div>
+
+
+<p>Con người có khả năng rất phát triển trong việc phân tích lượng lớn thông tin khi chúng được trình bày một cách trực quan:</p>
+<ul>
+<li><p>Giúp phát hiện các mẫu hình (patterns) và xu hướng (trends) tổng quát.</p>
+</li>
+<li><p>Giúp phát hiện các điểm ngoại lai (outliers) và các mẫu bất thường.</p>
+</li>
+</ul>
+<figure class=""><img src="assets/794d97f4a525.svg" alt="" loading="lazy"></figure>
+<h2 id="cac-loai-hinh-hoc-may-types-of-learning"><span class="no">1.5</span>Các loại hình Học máy (Types of Learning)</h2>
+<h4 id="tien-de-co-ban-cua-viec-hoc">Tiền đề cơ bản của việc học</h4>
+<p>&quot;<strong>Sử dụng một tập hợp các quan sát để khám phá ra quá trình hoặc quy luật tiềm ẩn bên dưới</strong>&quot;</p>
+<p>Từ tiền đề rộng lớn này <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.549em;vertical-align:-0.024em;"></span><span class="mrel">⟹</span></span></span></span> hình thành nhiều biến thể học máy khác nhau:</p>
+<ul>
+<li><p>Học có giám sát (Supervised learning)</p>
+</li>
+<li><p>Học không giám sát (Unsupervised learning)</p>
+</li>
+<li><p>Học tự giám sát (Self-supervised learning) &amp; Học bán giám sát (Semi-supervised learning)</p>
+</li>
+<li><p>Học tăng cường (Reinforcement learning)</p>
+</li>
+</ul>
+<h4 id="hoc-co-giam-sat-supervised-learning">Học có giám sát (Supervised Learning)</h4>
+<ul>
+<li><p>Chúng ta có tập dữ liệu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.02778em;">D</span></span></span></span> gồm các cặp: (<strong>đầu vào - input</strong>, <strong>đầu ra đúng - correct output</strong>).</p>
+<ul>
+<li><p>Khi <strong>đầu ra</strong> thuộc <em>một tập hợp hữu hạn các giá trị rời rạc (nhãn lớp)</em>, bài toán học được gọi là <strong>phân lớp / phân loại (classification)</strong>.</p>
+</li>
+<li><p>Khi <strong>đầu ra</strong> là một <em>giá trị số thực liên tục</em>, bài toán học được gọi là <strong>hồi quy (regression)</strong>.</p>
+</li>
+</ul>
+</li>
+<li><p>Ví dụ từ máy bán hàng tự động — <strong>phân lớp đồng xu (coin classification)</strong> dựa trên khối lượng và kích thước:</p>
+<figure class=""><img src="assets/655a5dfd8430.png" alt="" loading="lazy"></figure>
+<figure class=""><img src="assets/12d4742c0c91.svg" alt="" loading="lazy"></figure>
+</li>
+</ul>
+<h4 id="hoc-khong-giam-sat-unsupervised-learning">Học không giám sát (Unsupervised Learning)</h4>
+<ul>
+<li><p>Thay vì có cặp (<strong>đầu vào</strong>, <strong>đầu ra đúng</strong>), chúng ta chỉ nhận được (<strong>đầu vào</strong>) không có nhãn. Mô hình phải tự tìm ra cấu trúc nhóm (phân cụm) hoặc quy luật phân bố của dữ liệu.</p>
+<figure class=""><img src="assets/a48b7e0b9e9f.svg" alt="" loading="lazy"></figure>
+<figure class=""><img src="assets/9204698c24bd.svg" alt="" loading="lazy"></figure>
+</li>
+</ul>
+<h4 id="hoc-tu-giam-sat-self-supervised-learning-ssl">Học tự giám sát (Self-Supervised Learning - SSL)</h4>
+<ul>
+<li><p>Chúng ta có tập dữ liệu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.02778em;">D</span></span></span></span> gồm các cặp: (<strong>đầu vào</strong>, <strong>đầu ra tự động sinh ra từ chính dữ liệu</strong>).</p>
+</li>
+<li><p>Trong thực tế, Học tự giám sát hầu như luôn xuất hiện theo quy trình hai giai đoạn: <strong>huấn luyện trước (pre-training)</strong> trên một kho dữ liệu thô khổng lồ (không cần gán nhãn thủ công), sau đó <strong>tinh chỉnh (fine-tuning)</strong> trên một tập dữ liệu có nhãn nhỏ cho tác vụ mục tiêu cụ thể.</p>
+<figure class=""><img src="assets/afef94ac7b82.svg" alt="" loading="lazy"></figure>
+<table>
+<thead>
+<tr>
+<th>Mô hình học (Paradigm)</th>
+<th>Nguồn gốc của nhãn</th>
+<th>Ví dụ tiêu biểu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Học có giám sát</td>
+<td>Do con người gán nhãn thủ công</td>
+<td>ResNet huấn luyện trên ImageNet</td>
+</tr>
+<tr>
+<td>Học không giám sát</td>
+<td>Không có nhãn</td>
+<td>k-means, PCA, autoencoder cổ điển</td>
+</tr>
+<tr>
+<td>Học tự giám sát</td>
+<td>Tự động tạo ra từ chính cấu trúc dữ liệu</td>
+<td>BERT, SimCLR, MAE, GPT</td>
+</tr>
+<tr>
+<td>Học bán giám sát</td>
+<td>Một ít nhãn từ con người + lượng lớn dữ liệu thô</td>
+<td>FixMatch, gán nhãn giả (pseudo-labeling)</td>
+</tr>
+</tbody></table>
+</li>
+</ul>
+<h4 id="hoc-tang-cuong-reinforcement-learning">Học tăng cường (Reinforcement Learning)</h4>
+<ul>
+<li><p>Chúng ta thu thập dữ liệu <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.02778em;">D</span></span></span></span> thông qua tương tác tuần tự với môi trường: (<strong>quan sát - observation</strong>, <strong>hành động - action</strong>, và <strong>phần thưởng - reward</strong>).</p>
+<figure class=""><img src="https://gymnasium.farama.org/_images/lunar_lander.gif" alt="https://gymnasium.farama.org" loading="lazy"><figcaption><a href="https://gymnasium.farama.org">https://gymnasium.farama.org</a></figcaption></figure>
+</li>
+</ul>
+<h2 id="nhung-thanh-tuu-noi-bat-cua-hoc-may"><span class="no">1.6</span>Những thành tựu nổi bật của Học máy</h2>
+<h3 id="thi-giac-may-tinh-vision">Thị giác máy tính (Vision)</h3>
+<h4 id="phat-hien-va-phan-doan-doi-tuong-detection-and-segmentation">Phát hiện và Phân đoạn đối tượng (Detection and Segmentation)</h4>
+<ul>
+<li><strong>Phát hiện đối tượng (Object Detection)</strong>: Các mô hình tiên tiến như <strong>YOLO</strong> (<em>You Only Look Once</em>) và <strong>EfficientDet</strong> có thể phát hiện và định vị nhiều đối tượng theo thời gian thực với độ chính xác cao.</li>
+<li><strong>Phân đoạn ảnh (Segmentation)</strong>: Mô hình <strong>Segment Anything Model (SAM)</strong> của Meta (2023, cùng phiên bản nâng cấp SAM 2 cho cả ảnh và video) có thể &quot;tách&quot; bất kỳ đối tượng nào trong bất kỳ bức ảnh nào chỉ với một cú nhấp chuột, thể hiện khả năng tổng quát hóa không cần huấn luyện lại (<em>zero-shot generalization</em>).</li>
+</ul>
+<figure class=""><img src="assets/cf24b6fafbcd.svg" alt="" loading="lazy"></figure>
+<h4 id="nhan-dang-khuon-mat-face-recognition">Nhận dạng khuôn mặt (Face recognition)</h4>
+<ul>
+<li>Các hệ thống hiện đại đạt độ chính xác gần như hoàn hảo ngay cả trong các điều kiện ánh sáng và góc chụp không ràng buộc.</li>
+<li>Được ứng dụng rộng rãi trong an ninh, xác thực sinh trắc học (như FaceID) và quản lý thư viện ảnh thông minh.</li>
+</ul>
+<figure class=""><img src="assets/b5955c180a14.png" alt="" loading="lazy"></figure>
+<h4 id="thi-giac-tao-sinh-generative-vision">Thị giác tạo sinh (Generative Vision)</h4>
+<ul>
+<li><strong>Tạo sinh hình ảnh (Image Generation)</strong>: Các mô hình khuếch tán (Diffusion Models) và biến thể hiện đại như <strong>DALL-E 3</strong>, <strong>Midjourney</strong>, <strong>Stable Diffusion</strong>, <strong>Flux</strong> hay <strong>Imagen</strong> có thể tạo ra hình ảnh chân thực như ảnh chụp chỉ từ mô tả văn bản.</li>
+<li><strong>Tạo sinh video (Video Generation)</strong>: Các mô hình như <strong>Sora</strong> (OpenAI), <strong>Veo</strong> (Google) và <strong>Gen-3 Alpha</strong> (Runway) đang mở rộng giới hạn trong việc tạo ra các đoạn video mạch lạc, có tính nhất quán vật lý từ văn bản hoặc hình ảnh.</li>
+</ul>
+<figure class=""><img src="assets/5cb95a984dd8.png" alt="" loading="lazy"></figure>
+<h3 id="xu-ly-ngon-ngu-tu-nhien-language">Xử lý ngôn ngữ tự nhiên (Language)</h3>
+<h4 id="mo-hinh-ngon-ngu-lon-llms-tro-ly-hoi-thoai">Mô hình Ngôn ngữ Lớn (LLMs) &amp; Trợ lý hội thoại</h4>
+<ul>
+<li><strong>ChatGPT (OpenAI)</strong>: Đạt hiệu năng tương đương chuyên gia con người trên nhiều bài kiểm tra học thuật và chuyên môn (cùng các dòng mô hình suy luận sâu - <em>reasoning models</em>).</li>
+<li><strong>Claude (Anthropic)</strong>: Nổi bật với cửa sổ ngữ cảnh (context window) lớn cùng năng lực lập trình và suy luận xuất sắc.</li>
+<li><strong>Gemini (Google)</strong>: Mô hình đa phương thức bản địa có khả năng hiểu và suy luận đồng thời trên văn bản, hình ảnh, âm thanh, video và mã nguồn.</li>
+</ul>
+<figure class=""><img src="assets/d1827974b03f.png" alt="" loading="lazy"></figure>
+<h4 id="dich-may-translation">Dịch máy (Translation)</h4>
+<ul>
+<li><strong>Dịch thời gian thực (Real-time Translation)</strong>: Các mô hình như <strong>SeamlessM4T</strong> của Meta cho phép dịch trực tiếp giọng nói sang giọng nói (speech-to-speech) gần như tức thời trên gần 100 ngôn ngữ.</li>
+</ul>
+<blockquote>
+<p>“The reason Boeing are doing this is to cram more seats in to make their plane more competitive with our products,” said Kevin Keniston, head of passenger comfort at Europe’s Airbus.</p>
+</blockquote>
+<p align="center"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mrel">↓</span></span></span></span></p>
+
+<blockquote>
+<p>Kevin Keniston, người đứng đầu bộ phận thoải mái của hành khách tại Europe’s Airbus, cho biết: “Lý do Boeing làm điều này là để nhồi nhét thêm ghế để máy bay của họ cạnh tranh hơn với các sản phẩm của chúng tôi.”</p>
+</blockquote>
+<h4 id="sinh-ma-nguon-code-generation">Sinh mã nguồn (Code Generation)</h4>
+<ul>
+<li><strong>Trợ lý lập trình (Coding Assistants)</strong>: Các công cụ như <strong>GitHub Copilot</strong>, <strong>Cursor</strong> hay các tác tử lập trình (<em>Coding Agents</em>), được vận hành bởi các mô hình ngôn ngữ lớn tiên tiến (như dòng GPT-4/Codex, Claude, Gemini), hỗ trợ lập trình viên viết toàn bộ hàm/chức năng, gỡ lỗi (debugging), kiểm thử và chuyển đổi giữa các ngôn ngữ lập trình.</li>
+</ul>
+<h3 id="tro-choi-games">Trò chơi (Games)</h3>
+<h4 id="tro-choi-chien-luoc-strategic-gaming">Trò chơi chiến lược (Strategic Gaming)</h4>
+<ul>
+<li><strong>AlphaGo (2016)</strong>: Đánh bại nhà vô địch thế giới Lee Sedol trong bộ môn cờ vây (Go).</li>
+<li><strong>AlphaStar (2019)</strong>: Đạt đẳng cấp Đại kiện tướng (Grandmaster) trong trò chơi chiến thuật thời gian thực StarCraft II.</li>
+<li><strong>Cicero (2022)</strong>: Làm chủ trò chơi <em>Diplomacy</em>, kết hợp giữa suy luận chiến lược và thương lượng bằng ngôn ngữ tự nhiên để hợp tác với con người.</li>
+</ul>
+<figure class=""><img src="assets/67d0c9438695.png" alt="" loading="lazy"></figure>
+<h3 id="robot-hoc-robotics">Robot học (Robotics)</h3>
+<h4 id="tri-tue-nhan-tao-hien-than-embodied-ai">Trí tuệ nhân tạo hiện thân (Embodied AI)</h4>
+<ul>
+<li><strong>Robotic Transformers (RT-2)</strong>: Mô hình thị giác–ngôn ngữ–hành động (<em>Vision-Language-Action - VLA</em>) của Google giúp điều khiển robot tận dụng tri thức từ dữ liệu quy mô web.</li>
+<li><strong>Robot hình người (Humanoid Robots)</strong>: <strong>Tesla Optimus</strong>, <strong>Boston Dynamics Atlas</strong> (và nhiều nền tảng robot hình người thế hệ mới) đang phát triển nhanh chóng để thực hiện các tác vụ phức tạp, linh hoạt trong môi trường sống của con người.</li>
+</ul>
+<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/jz1oiNUma7w?rel=0" title="Video YouTube" loading="lazy" allowfullscreen allow="fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://youtu.be/jz1oiNUma7w?si=hAXmSFYOi6mJD3ez" target="_blank" rel="noopener">Xem trên YouTube</a></figcaption></figure>
+<h3 id="khoa-hoc-science">Khoa học (Science)</h3>
+<h4 id="thuc-day-kham-pha-khoa-hoc-accelerating-discovery">Thúc đẩy khám phá khoa học (Accelerating Discovery)</h4>
+<ul>
+<li><strong>AlphaFold 3 (2024)</strong>: Dự đoán cấu trúc không gian 3 chiều và tương tác của hầu hết các phân tử sự sống (protein, DNA, RNA, phối tử - <em>ligands</em>) với độ chính xác đột phá (những đóng góp tiên phong của AlphaFold cũng đã mang về giải Nobel Hóa học năm 2024).</li>
+<li><strong>GNoME (2023)</strong>: Khám phá ra 2,2 triệu cấu trúc tinh thể mới, đẩy nhanh tốc độ nghiên cứu khoa học vật liệu lên gấp nhiều bậc độ lớn.</li>
+</ul>
+<figure class=""><img src="assets/5c05cbae7c01.svg" alt="" loading="lazy"></figure>
+<h2 id="tai-lieu-tham-khao"><span class="no">1.7</span>Tài liệu tham khảo</h2>
+<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/PeMlggyqz0Y?rel=0" title="Video YouTube" loading="lazy" allowfullscreen allow="fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption><a href="https://youtu.be/PeMlggyqz0Y?si=o64NrdmEklYhcYef" target="_blank" rel="noopener">Xem trên YouTube</a></figcaption></figure>
+</article>
+<div class="pager"><span></span><a class="next" href="lect02-problem-ml-vn.html">BÀI TOÁN HỌC MÁY →</a></div>
+</main>
+<script>document.querySelectorAll('pre[data-copy]').forEach(function (p) { var b = document.createElement('button'); var slide = p.classList.contains('dm-code'); b.className = slide ? 'dm-copy' : 'copy'; b.type = 'button'; b.title = 'Chép mã'; b.textContent = 'Chép'; b.onclick = function () { var c = p.querySelector('code').cloneNode(true); c.querySelectorAll('.ln, .dm-ln').forEach(function (x) { x.remove(); }); var t = c.textContent.replace(/^ $/gm, ''), ok = function () { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = 'Chép'; }, 1400); }, old = function () { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { if (document.execCommand('copy')) ok(); } catch (e) {} x.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old(); }; (slide ? p : p.parentNode).appendChild(b); });</script>
+
+<aside class="toc fold"><div class="toc-h">Trong bài</div><ul><li><button type="button" aria-label="Mở / thu gọn mục con" aria-expanded="true"></button><a class="l2" href="#hoc-may-machine-learning">1.1 Học máy (Machine Learning)</a><ul><li><a class="l3" href="#hoc-may">Học máy</a></li></ul></li><li><a class="l2" href="#tac-tu-hoc-tap-learning-agent">1.2 Tác tử học tập (Learning Agent)</a></li><li><a class="l2" href="#du-lieu-data">1.3 Dữ liệu (Data)</a></li><li><a class="l2" href="#kham-pha-du-lieu-exploration">1.4 Khám phá dữ liệu (Exploration)</a></li><li><a class="l2" href="#cac-loai-hinh-hoc-may-types-of-learning">1.5 Các loại hình Học máy (Types of Learning)</a></li><li><button type="button" aria-label="Mở / thu gọn mục con" aria-expanded="true"></button><a class="l2" href="#nhung-thanh-tuu-noi-bat-cua-hoc-may">1.6 Những thành tựu nổi bật của Học máy</a><ul><li><a class="l3" href="#thi-giac-may-tinh-vision">Thị giác máy tính (Vision)</a></li><li><a class="l3" href="#xu-ly-ngon-ngu-tu-nhien-language">Xử lý ngôn ngữ tự nhiên (Language)</a></li><li><a class="l3" href="#tro-choi-games">Trò chơi (Games)</a></li><li><a class="l3" href="#robot-hoc-robotics">Robot học (Robotics)</a></li><li><a class="l3" href="#khoa-hoc-science">Khoa học (Science)</a></li></ul></li><li><a class="l2" href="#tai-lieu-tham-khao">1.7 Tài liệu tham khảo</a></li></ul></aside>
+<script>(function () {
+  var box = document.querySelector('.toc.fold'), links = [].slice.call(box.querySelectorAll('a')), cur = null, wait = false;
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function set(li, open) { var b = li.querySelector(':scope > button'); if (b) { li.classList.toggle('shut', !open); b.setAttribute('aria-expanded', open); } }
+  box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { var li = b.parentNode; li.dataset.hand = '1'; set(li, li.classList.contains('shut')); } });
+  function spy() {
+    wait = false;
+    var k = 0, end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    for (var i = 0; i < heads.length; i++) if (heads[i] && heads[i].getBoundingClientRect().top <= (end ? window.innerHeight : 90)) k = i;
+    if (links[k] === cur) return;
+    if (cur) cur.classList.remove('on');
+    cur = links[k]; cur.classList.add('on');
+    box.querySelectorAll('li').forEach(function (li) { var here = li.contains(cur); if (here) delete li.dataset.hand; if (!li.dataset.hand) set(li, here); });
+    var r = cur.getBoundingClientRect(), v = box.getBoundingClientRect();
+    if (r.top < v.top + 40 || r.bottom > v.bottom - 20) box.scrollTop += r.top - v.top - v.height / 3;
+  }
+  function later() { if (!wait) { wait = true; requestAnimationFrame(spy); } }
+  addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); spy();
+})();</script>
+</body>
+</html>
